@@ -1,0 +1,193 @@
+{
+  "cycles": 2205,
+  "leaking": 984,
+  "healthy": 1221,
+  "flow_model_errors": 4,
+  "alerts": 980,
+  "stability": {
+    "average": {
+      "alert_flips_x1": 150,
+      "no_leak_flips_x1": 166,
+      "alert_flips_x5": 397,
+      "no_leak_flips_x5": 397,
+      "flow_leads_share_of_alerts": 0.8438775510204082,
+      "alerts_under_90pct_support": 172,
+      "cycle_1727_support": 0.5390625
+    },
+    "healthy": {
+      "alert_flips_x1": 0,
+      "no_leak_flips_x1": 381,
+      "alert_flips_x5": 108,
+      "no_leak_flips_x5": 1223,
+      "flow_leads_share_of_alerts": 1.0,
+      "alerts_under_90pct_support": 0,
+      "cycle_1727_support": 0.9921875
+    },
+    "matched": {
+      "alert_flips_x1": 0,
+      "no_leak_flips_x1": 1166,
+      "alert_flips_x5": 0,
+      "no_leak_flips_x5": 1223,
+      "flow_leads_share_of_alerts": 1.0,
+      "alerts_under_90pct_support": 0,
+      "cycle_1727_support": 1.0
+    }
+  },
+  "methods": {
+    "average": {
+      "SHAP": {
+        "fidelity_error": 0.13354622323386317,
+        "alert_flips": 150
+      },
+      "LIME": {
+        "fidelity_error": 0.12346375292433084,
+        "alert_flips": 150
+      },
+      "Occlusion": {
+        "fidelity_error": 0.13651036311339823,
+        "alert_flips": 150
+      },
+      "Adaptive SHAP+LIME": {
+        "fidelity_error": 0.09306146365540043,
+        "alert_flips": 150
+      }
+    },
+    "matched": {
+      "SHAP": {
+        "fidelity_error": 0.16939504092475502,
+        "alert_flips": 0
+      },
+      "LIME": {
+        "fidelity_error": 0.16829049148412092,
+        "alert_flips": 0
+      },
+      "Occlusion": {
+        "fidelity_error": 0.16768166786026398,
+        "alert_flips": 0
+      },
+      "Adaptive SHAP+LIME": {
+        "fidelity_error": 0.16828902110023355,
+        "alert_flips": 0
+      }
+    }
+  },
+  "models": {
+    "Logistic regression": {
+      "grouped_errors": 4,
+      "alerts": 980,
+      "flips_average": 150,
+      "flips_matched": 0,
+      "unseen_cooler_errors": 8
+    },
+    "Neural network": {
+      "grouped_errors": 4,
+      "alerts": 980,
+      "flips_average": 187,
+      "flips_matched": 0,
+      "unseen_cooler_errors": 4
+    },
+    "SVM (RBF)": {
+      "grouped_errors": 3,
+      "alerts": 981,
+      "flips_average": 145,
+      "flips_matched": 0,
+      "unseen_cooler_errors": 481
+    },
+    "Gradient boosting": {
+      "grouped_errors": 10,
+      "alerts": 978,
+      "flips_average": 92,
+      "flips_matched": 33,
+      "unseen_cooler_errors": 328
+    },
+    "Random forest": {
+      "grouped_errors": 8,
+      "alerts": 986,
+      "flips_average": 185,
+      "flips_matched": 139,
+      "unseen_cooler_errors": 326
+    }
+  },
+  "causal": [
+    {
+      "feature": "flow",
+      "role": "leak signal",
+      "leak_effect": -0.23220738074999936,
+      "severe_effect": -0.3386390709069276,
+      "consistent": 48,
+      "settings": 48,
+      "condition_effect": 0.14618921648064198,
+      "ratio": 1.5884029365513954
+    },
+    {
+      "feature": "temperature",
+      "role": "operating condition",
+      "leak_effect": 0.0818428570500025,
+      "severe_effect": 0.03389285704999878,
+      "consistent": 28,
+      "settings": 48,
+      "condition_effect": 17.874188961309137,
+      "ratio": 0.004578829127697002
+    },
+    {
+      "feature": "motor_power",
+      "role": "weak signal",
+      "leak_effect": 9.362328571600074,
+      "severe_effect": 23.51877142855028,
+      "consistent": 44,
+      "settings": 48,
+      "condition_effect": 144.9384629166493,
+      "ratio": 0.06459519704568778
+    }
+  ],
+  "meter_errors": {
+    "no error": {
+      "healthy_false_alarms_flow_only": 0,
+      "healthy_sent_to_pump": 0,
+      "healthy_sent_to_instruments": 30,
+      "leaking_sent_to_pump": 919,
+      "leaking_sent_to_instruments": 65,
+      "leaking_cleared": 0
+    },
+    "flow meter reads 1% low": {
+      "healthy_false_alarms_flow_only": 182,
+      "healthy_sent_to_pump": 1,
+      "healthy_sent_to_instruments": 210,
+      "leaking_sent_to_pump": 921,
+      "leaking_sent_to_instruments": 63,
+      "leaking_cleared": 0
+    },
+    "flow meter reads 2% low": {
+      "healthy_false_alarms_flow_only": 996,
+      "healthy_sent_to_pump": 30,
+      "healthy_sent_to_instruments": 966,
+      "leaking_sent_to_pump": 921,
+      "leaking_sent_to_instruments": 63,
+      "leaking_cleared": 0
+    },
+    "flow meter reads 3% low": {
+      "healthy_false_alarms_flow_only": 1221,
+      "healthy_sent_to_pump": 30,
+      "healthy_sent_to_instruments": 1191,
+      "leaking_sent_to_pump": 921,
+      "leaking_sent_to_instruments": 63,
+      "leaking_cleared": 0
+    },
+    "flow 4% low and pressure 0.5 bar low": {
+      "healthy_false_alarms_flow_only": 1221,
+      "healthy_sent_to_pump": 897,
+      "healthy_sent_to_instruments": 324,
+      "leaking_sent_to_pump": 982,
+      "leaking_sent_to_instruments": 2,
+      "leaking_cleared": 0
+    },
+    "flow 4% high and pressure 0.5 bar high": {
+      "healthy_false_alarms_flow_only": 0,
+      "healthy_sent_to_pump": 0,
+      "healthy_sent_to_instruments": 0,
+      "leaking_sent_to_pump": 34,
+      "leaking_sent_to_instruments": 476,
+      "leaking_cleared": 474
+    }
+  }
+}
