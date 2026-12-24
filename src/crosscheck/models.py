@@ -22,7 +22,7 @@ class LinearModel:
     @classmethod
     def fit(cls, X: np.ndarray, y: np.ndarray) -> LinearModel:
         scaler = StandardScaler().fit(X)
-        fitted = LogisticRegression(C=1.0, max_iter=5000, tol=1e-8).fit(scaler.transform(X), y)
+        fitted = LogisticRegression(max_iter=5000, tol=1e-8).fit(scaler.transform(X), y)
         coef = fitted.coef_[0] / scaler.scale_
         return cls(coef=coef, intercept=float(fitted.intercept_[0] - coef @ scaler.mean_))
 
