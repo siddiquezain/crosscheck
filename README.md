@@ -4,7 +4,7 @@
 
 Team Zyvox · AICUXORA 2027 · Defence PS-02, *Trustworthy, Causal and Uncertainty-Aware Explainable AI*
 
-**[Open the live demo](https://siddiquezain.github.io/crosscheck/)** (also works offline: open `docs/index.html`) · [Results](results/RESULTS.md) · [Architecture](docs/architecture.png) · [Deck](docs/Crosscheck_deck.pdf)
+**[Open the live demo](https://siddiquezain.github.io/crosscheck/)** (also works offline: open `docs/index.html`) · [Results](results/RESULTS.md) · [Architecture](docs/architecture.png) · [Deck](docs/Crosscheck_deck.pdf) · [Overview film](https://youtu.be/TztGUYQ1TdM)
 
 ![Crosscheck dashboard](docs/dashboard.png)
 
@@ -45,6 +45,8 @@ pytest                                   # test suite
 python -m crosscheck 1727                # audit one recorded cycle
 uvicorn crosscheck.api:app               # dashboard on http://localhost:8000, API docs on /docs
 ```
+
+For a guided walkthrough, press **Present** in the dashboard, then use the arrow keys.
 
 Or: `docker build -t crosscheck . && docker run -p 8000:8000 crosscheck`
 

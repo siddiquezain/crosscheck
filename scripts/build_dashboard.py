@@ -40,7 +40,7 @@ def build() -> Path:
     html = (ROOT / "web/index.html").read_text(encoding="utf-8")
     font = base64.b64encode((ROOT / "web/archivo.woff2").read_bytes()).decode()
     parts = {"/*FONT*/": font, "/*ENGINE*/": (ROOT / "web/engine.js").read_text(encoding="utf-8"),
-             "/*APP*/": (ROOT / "web/app.js").read_text(encoding="utf-8"), "/*DATA*/null": json.dumps(payload(), separators=(",", ":"))}
+             "/*APP*/": (ROOT / "web/app.js").read_text(encoding="utf-8"), "/*TOUR*/": (ROOT / "web/tour.js").read_text(encoding="utf-8"), "/*DATA*/null": json.dumps(payload(), separators=(",", ":"))}
     for key, value in parts.items():
         assert html.count(key) == 1, key
         html = html.replace(key, value)
