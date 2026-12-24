@@ -1,0 +1,135 @@
+1
+00:00:00,350 --> 00:00:03,471
+An AI is watching this hydraulic pump.
+
+2
+00:00:03,521 --> 00:00:05,685
+It raises an alarm. Leak!
+
+3
+00:00:05,735 --> 00:00:10,299
+It scores ninety eight point five six. And it blames the motor's power.
+
+4
+00:00:10,599 --> 00:00:13,004
+Now nudge three sensors, just slightly.
+
+5
+00:00:13,104 --> 00:00:17,791
+The alarm gets stronger. But the reason changes. Now, it blames flow.
+
+6
+00:00:18,092 --> 00:00:21,864
+Same alarm. Different reason. So where do you send the engineer?
+
+7
+00:00:22,714 --> 00:00:25,166
+This is Crosscheck, by team Zyvox.
+
+8
+00:00:25,266 --> 00:00:30,848
+It puts the reason behind an AI warning on trial, before anyone picks up a wrench.
+
+9
+00:00:31,698 --> 00:00:36,490
+Here is our working prototype, on a recorded cycle from a public test rig.
+
+10
+00:00:36,590 --> 00:00:43,265
+Retrain the model one hundred and twenty eight times, and only fifty four percent still blame motor power.
+
+11
+00:00:43,415 --> 00:00:46,708
+Attack it with small changes, and the reason flips.
+
+12
+00:00:47,658 --> 00:00:55,474
+Here's why. Standard explainers compare this pump with the average of every recording. Hot and cold. Healthy and leaking.
+
+13
+00:00:55,574 --> 00:00:59,030
+Against that crowd, a cold pump's motor looks guilty.
+
+14
+00:00:59,230 --> 00:01:05,054
+So we changed the question. Compare it only with healthy pumps, at the same oil temperature.
+
+15
+00:01:06,004 --> 00:01:10,529
+Now the reason is flow. All one hundred and twenty eight models agree.
+
+16
+00:01:10,629 --> 00:01:14,051
+Then we uncover a pressure gauge the model never saw.
+
+17
+00:01:14,351 --> 00:01:16,322
+It agrees. Inspect the pump.
+
+18
+00:01:17,372 --> 00:01:23,290
+Is flow really the right reason? The leaks on this rig were set on purpose, so we can check.
+
+19
+00:01:23,390 --> 00:01:27,521
+In forty eight out of forty eight matched settings, a leak lowers flow.
+
+20
+00:01:27,721 --> 00:01:34,051
+A weak leak moves motor power by nine watts. The cooler moves it by one hundred and forty five.
+
+21
+00:01:34,901 --> 00:01:40,417
+Across nine hundred and eighty alarms, the old reason flipped on one hundred and fifty.
+
+22
+00:01:40,567 --> 00:01:42,135
+Ours flipped on zero.
+
+23
+00:01:43,285 --> 00:01:49,150
+Now, the dangerous case. This pump is healthy. But its flow meter reads three percent low.
+
+24
+00:01:49,250 --> 00:01:52,967
+The AI scores a leak at ninety nine point eight eight.
+
+25
+00:01:53,067 --> 00:01:54,400
+Uncover the gauge.
+
+26
+00:01:55,000 --> 00:01:57,780
+It disagrees. Check the instruments first.
+
+27
+00:01:58,830 --> 00:02:06,442
+With that one bad meter, the AI alone condemns all one thousand, two hundred and twenty one healthy recordings.
+
+28
+00:02:06,642 --> 00:02:12,751
+Crosscheck sends one thousand, one hundred and ninety one of them to an instrument check instead.
+
+29
+00:02:13,802 --> 00:02:19,929
+Under the hood: exact SHAP and LIME, a matched reference, adversarial attacks, and a hidden gauge.
+
+30
+00:02:20,029 --> 00:02:25,428
+It ships as a Python toolkit, an API, and a dashboard that runs offline.
+
+31
+00:02:26,278 --> 00:02:30,989
+It isn't perfect. If both gauges drift together, it can still be fooled.
+
+32
+00:02:31,090 --> 00:02:37,577
+And this is one lab rig, so a second rig comes next. We put those limits on the dashboard too.
+
+33
+00:02:38,527 --> 00:02:43,236
+Don't just ask how sure the AI is. Ask what would change its mind.
+
+34
+00:02:43,536 --> 00:02:44,524
+Crosscheck.
